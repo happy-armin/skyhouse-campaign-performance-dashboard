@@ -1,0 +1,32 @@
+@keyframes iconPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.08);
+  }
+}
+
+@keyframes iconShine {
+  0%,
+  35% {
+    transform: translateX(-120%) rotate(12deg);
+  }
+
+  60%,
+  100% {
+    transform: translateX(120%) rotate(12deg);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleY(0.08);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}

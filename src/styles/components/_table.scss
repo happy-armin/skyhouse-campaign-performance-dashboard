@@ -1,0 +1,252 @@
+@use "../abstracts/tokens" as *;
+
+.table-card {
+  overflow-x: auto;
+  margin-bottom: 18px;
+}
+
+.table-toolbar {
+  min-width: 1040px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid $border;
+
+  div {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  strong {
+    color: #0d111a;
+    font-size: 18px;
+  }
+
+  span {
+    color: $muted;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #33415f;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  select {
+    height: 36px;
+    min-width: 78px;
+    border: 1px solid $input-border;
+    border-radius: $radius-control;
+    background: #ffffff;
+    color: #172033;
+    padding: 0 28px 0 10px;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      background 160ms ease;
+
+    &:hover,
+    &:focus {
+      border-color: $blue;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      outline: none;
+    }
+  }
+}
+
+table {
+  width: 100%;
+  min-width: 1040px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th,
+td {
+  border-bottom: 1px solid #dfe6f0;
+  padding: 15px 31px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  height: 56px;
+  color: #0d111a;
+  background: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+
+  .help-tooltip {
+    margin-left: 4px;
+  }
+
+  .tooltip-panel {
+    top: calc(100% + 10px);
+    bottom: auto;
+
+    &::after {
+      top: -5px;
+      bottom: auto;
+    }
+  }
+
+  &:last-child {
+    .tooltip-panel {
+      right: 0;
+      max-width: 220px;
+      transform: translate(0, 6px) scale(0.98);
+
+      &::after {
+        right: 14px;
+        transform: rotate(45deg);
+      }
+    }
+
+    .help-tooltip:hover .tooltip-panel,
+    .help-tooltip:focus-within .tooltip-panel {
+      transform: translate(0, 0) scale(1);
+    }
+  }
+}
+
+td {
+  height: 56px;
+  color: $text-strong;
+  font-size: 16px;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr {
+  box-shadow: inset 4px 0 0 transparent;
+  cursor: default;
+  transition:
+    filter 170ms ease,
+    box-shadow 170ms ease,
+    background 170ms ease;
+
+  &:hover {
+    filter: saturate(1.04);
+    box-shadow:
+      inset 4px 0 0 var(--row-accent),
+      0 8px 18px rgba(15, 23, 42, 0.07);
+
+    .platform {
+      transform: translateX(2px);
+    }
+  }
+
+  &:active {
+    filter: saturate(1.08) brightness(0.99);
+  }
+}
+
+.status-good {
+  --row-accent: #55c979;
+  background: linear-gradient(90deg, rgba(231, 248, 235, 0.98), rgba(243, 253, 247, 0.94));
+  box-shadow: inset 4px 0 0 #55c979;
+}
+
+.status-warning {
+  --row-accent: #f3b51b;
+  background: linear-gradient(90deg, rgba(255, 249, 221, 0.98), rgba(255, 252, 237, 0.94));
+  box-shadow: inset 4px 0 0 #f3b51b;
+}
+
+.status-poor {
+  --row-accent: #fb5a5a;
+  background: linear-gradient(90deg, rgba(255, 238, 236, 0.98), rgba(255, 247, 246, 0.94));
+  box-shadow: inset 4px 0 0 #fb5a5a;
+}
+
+.platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #111827;
+  transition: transform 160ms ease;
+
+  &:hover .platform-mark {
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+    transform: scale(1.08);
+  }
+
+  strong {
+    font-size: 16px;
+  }
+}
+
+.platform-mark {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: $blue;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.platform-instagram .platform-mark {
+  background: radial-gradient(circle at 30% 105%, #feda75, #fa7e1e 25%, #d62976 54%, #962fbf 78%, #4f5bd5);
+  font-size: 17px;
+}
+
+.platform-google .platform-mark {
+  background: conic-gradient(#4285f4 0 26%, #34a853 0 50%, #fbbc05 0 74%, #ea4335 0);
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.platform-tiktok .platform-mark {
+  background: #020617;
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.roas {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.roas-good {
+  color: #08742a;
+}
+
+.roas-warning {
+  color: #e08a00;
+}
+
+.roas-poor {
+  color: #d12f2f;
+}
+
+.pagination {
+  min-width: 1040px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 14px 24px;
+  border-top: 1px solid $border;
+
+  span {
+    color: #33415f;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}

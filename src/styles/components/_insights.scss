@@ -1,0 +1,163 @@
+@use "../abstracts/tokens" as *;
+
+.insights-card {
+  @include card-shell;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 18px 22px;
+
+  h2 {
+    margin: 0 0 4px;
+    color: #0d111a;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    color: #43516c;
+    font-size: 14px;
+  }
+}
+
+.insights-button {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  border-radius: $radius-control;
+  background: linear-gradient(180deg, #1f66ee 0%, #1558df 100%);
+  box-shadow: 0 9px 18px rgba(37, 99, 235, 0.22);
+  color: #ffffff;
+  padding: 0 16px;
+  font-weight: 800;
+  cursor: pointer;
+  @include control-transition;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.3);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.68;
+  }
+}
+
+.insights-result {
+  grid-column: 1 / -1;
+  border: 1px solid #d7e3f6;
+  border-radius: 8px;
+  background: #f8fbff;
+  color: #24324d;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+
+  &.error {
+    border-color: #f0b4b4;
+    background: #fff1f1;
+    color: #a22929;
+  }
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.insight-tile {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  border: 1px solid #dbe7f7;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 12px;
+  min-height: 108px;
+
+  h3 {
+    margin: 0 0 5px;
+    color: #0f172a;
+    font-size: 14px;
+    line-height: 1.15;
+  }
+
+  p {
+    color: #33415f;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  &.good {
+    border-color: #bde8ca;
+    background: #f4fbf6;
+
+    .insight-icon {
+      background: #dcfce7;
+      color: #08742a;
+    }
+  }
+
+  &.warning {
+    border-color: #f6dba4;
+    background: #fffaf0;
+
+    .insight-icon {
+      background: #fef3c7;
+      color: #b86a00;
+    }
+  }
+
+  &.action {
+    border-color: #cbdcff;
+    background: #f7faff;
+
+    .insight-icon {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+  }
+}
+
+.insight-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.insights-raw {
+  margin-top: 12px;
+  border-top: 1px solid #d7e3f6;
+  padding-top: 10px;
+
+  summary {
+    width: fit-content;
+    color: #1d4ed8;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  p {
+    margin-top: 8px;
+    color: #33415f;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+}

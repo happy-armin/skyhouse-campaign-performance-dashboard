@@ -1,0 +1,28 @@
+$text: #0c111d;
+$text-strong: #050811;
+$muted: #53627c;
+$page-bg: #f8fafc;
+$blue: #2563eb;
+$blue-dark: #0f4fcd;
+$border: #e0e7f1;
+$input-border: #d5deeb;
+$panel: rgba(255, 255, 255, 0.96);
+$shadow-card: 0 9px 22px rgba(15, 23, 42, 0.07);
+$radius-card: 10px;
+$radius-control: 6px;
+
+@mixin card-shell {
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  background: $panel;
+  box-shadow: $shadow-card;
+}
+
+@mixin control-transition {
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
+}

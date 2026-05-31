@@ -1,0 +1,26 @@
+@use "../abstracts/tokens" as *;
+
+.alert,
+.loading,
+.empty-state {
+  padding: 18px;
+  color: #42516c;
+  font-weight: 700;
+}
+
+.alert {
+  margin-bottom: 18px;
+  border: 1px solid #f0b4b4;
+  border-radius: 8px;
+  background: #fff1f1;
+  color: #a22929;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

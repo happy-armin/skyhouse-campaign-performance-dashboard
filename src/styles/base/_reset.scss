@@ -1,0 +1,47 @@
+@use "../abstracts/tokens" as *;
+
+:root {
+  color: $text;
+  background: $page-bg;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% -20%, rgba(37, 99, 235, 0.08), transparent 38%),
+    $page-bg;
+  zoom: 0.8;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+@supports not (zoom: 1) {
+  body {
+    overflow-x: hidden;
+  }
+
+  #root {
+    width: 125%;
+    min-height: 125vh;
+    transform: scale(0.8);
+    transform-origin: top left;
+  }
+}

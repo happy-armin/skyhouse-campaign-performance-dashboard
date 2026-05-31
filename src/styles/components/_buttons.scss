@@ -1,0 +1,102 @@
+@use "../abstracts/tokens" as *;
+
+.upload-button,
+.primary-button,
+.secondary-button {
+  height: 42px;
+  border-radius: $radius-control;
+  border: 1px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+  @include control-transition;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(1px) scale(0.99);
+  }
+}
+
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: #ffffff;
+  color: #0644c3;
+  box-shadow: 0 7px 16px rgba(0, 0, 0, 0.11);
+
+  &:hover {
+    background: #f2f6ff;
+  }
+}
+
+.primary-button {
+  min-width: 72px;
+  padding: 0 18px;
+  background: linear-gradient(180deg, $blue 0%, #1558df 100%);
+  color: #ffffff;
+  box-shadow: 0 9px 18px rgba(37, 99, 235, 0.24);
+
+  &:hover {
+    background: linear-gradient(180deg, #2f6df0 0%, #1252d4 100%);
+    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.31);
+  }
+}
+
+.secondary-button {
+  min-width: 72px;
+  padding: 0 18px;
+  border-color: #dbe3ef;
+  background: #ffffff;
+  color: #172033;
+
+  &:hover {
+    background: #f2f6ff;
+  }
+}
+
+.page-button,
+.icon-button {
+  border: 1px solid $input-border;
+  border-radius: $radius-control;
+  background: #ffffff;
+  color: #172033;
+  font-weight: 600;
+  cursor: pointer;
+  @include control-transition;
+
+  &:hover:not(:disabled) {
+    border-color: #b8c8e2;
+    background: #f2f6ff;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  &:disabled {
+    color: #98a6bc;
+    cursor: not-allowed;
+  }
+}
+
+.page-button {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.icon-button {
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
